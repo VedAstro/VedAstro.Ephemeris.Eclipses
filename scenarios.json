@@ -1,0 +1,57 @@
+{
+  "method": "EphemerisEclipses",
+  "scenarios": {
+    "global-solar": {
+      "question": "When and where was the maximum of the next solar eclipse after April 1, 2024?",
+      "read": "Read the global event and maximum location.",
+      "show": [
+        "kind",
+        "type",
+        "event",
+        "maximumLocation"
+      ],
+      "parameters": {
+        "time": "2024-04-01T00:00:00Z",
+        "kind": "Solar",
+        "operation": "Next",
+        "eclipseType": "Any",
+        "maxDays": 730
+      }
+    },
+    "dallas-solar": {
+      "question": "What were the contact times for the same eclipse in Dallas?",
+      "read": "Read event and contacts for the observer coordinates.",
+      "show": [
+        "type",
+        "event",
+        "contacts"
+      ],
+      "parameters": {
+        "time": "2024-04-01T00:00:00Z",
+        "kind": "Solar",
+        "operation": "Next",
+        "eclipseType": "Any",
+        "maxDays": 730,
+        "latitude": 32.78,
+        "longitude": -96.8
+      }
+    },
+    "global-lunar": {
+      "question": "When was the next lunar eclipse after August 2024?",
+      "read": "Read the type and timing. Available contacts depend on the eclipse type.",
+      "show": [
+        "kind",
+        "type",
+        "event",
+        "contacts"
+      ],
+      "parameters": {
+        "time": "2024-08-01T00:00:00Z",
+        "kind": "Lunar",
+        "operation": "Next",
+        "eclipseType": "Any",
+        "maxDays": 730
+      }
+    }
+  }
+}
