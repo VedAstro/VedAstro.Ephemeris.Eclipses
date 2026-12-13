@@ -1,18 +1,81 @@
-# VedAstro Ephemeris · Solar & Lunar Eclipse Circumstances
+# 🌘 Solar & Lunar Eclipses · VedAstro Ephemeris
 
-Find a solar or lunar eclipse and inspect contact times, magnitude, visibility, and the location of maximum eclipse. Each example uses an official VedAstro SDK and runs on the public API free tier.
+![The April 2024 global solar eclipse timeline from partial start to partial end](./docs/example.png)
 
-[Open the API builder](https://vedastro.org/Swiss-Ephemeris-Solar-Lunar-Eclipse-Times-Free-API-Builder.html) · [Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS)
+Find solar and lunar eclipses and read their contact times. Compare global results with a local observing site using runnable VedAstro SDK examples.
 
-## Pick a scenario
+**[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Solar-Lunar-Eclipse-Times-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
-| Scenario | What it answers | What to read |
-| --- | --- | --- |
-| `global-solar` | When and where was the maximum of the next solar eclipse after April 1, 2024? | Read the global event and maximum location. |
-| `dallas-solar` | What were the contact times for the same eclipse in Dallas? | Read event and contacts for the observer coordinates. |
-| `global-lunar` | When was the next lunar eclipse after August 2024? | Read the type and timing. Available contacts depend on the eclipse type. |
+## 🚀 Run an example
 
-For the first scenario, the SDK calls `EphemerisEclipses` with the following parameters. Edit [scenarios.json](scenarios.json) to try your own inputs. Times with a trailing `Z` are in UTC.
+Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
+
+**Python 3.10+** · Activate a virtual environment before installing.
+
+```sh
+python -m pip install -r requirements.txt
+python run.py global-solar
+```
+
+**Node.js 22+**
+
+```sh
+npm ci
+node run.cjs global-solar
+```
+
+The same scenarios also run in [Java, Go, Dart, and PHP](#-more-sdks).
+
+## 🎯 Pick a scenario
+
+1. **When and where was the maximum of the next solar eclipse after April 1, 2024?**
+   Run `global-solar`. Read the global event and maximum location.
+
+2. **What were the contact times for the same eclipse in Dallas?**
+   Run `dallas-solar`. Read event and contacts for the observer coordinates.
+
+3. **When was the next lunar eclipse after August 2024?**
+   Run `global-lunar`. Read the type and timing. Available contacts depend on the eclipse type.
+
+4. **When was the next annular solar eclipse after June 2023?**
+   Run `annular-eclipse-search`. Read the event date and confirm the returned eclipse type.
+
+5. **Which solar eclipse comes before the start of June 2024?**
+   Run `previous-solar-eclipse`. Use the last matching event before the input date.
+
+Edit the inputs and output fields in [scenarios.json](./scenarios.json) to make a scenario your own. A trailing `Z` in a timestamp means UTC.
+
+## 📊 Read a result
+
+**When and where was the maximum of the next solar eclipse after April 1, 2024?**
+
+Read the global event and maximum location. Here is a shortened result from the live API. Decimals are rounded for readability.
+
+```json
+{
+  "kind": "Solar",
+  "type": "Total",
+  "event": {
+    "utc": {
+      "year": 2024,
+      "month": 4,
+      "day": 8,
+      "hour": 18,
+      "minute": 17,
+      "second": 23.57471
+    }
+  },
+  "maximumLocation": {
+    "longitudeDegrees": -104.16961569,
+    "latitudeDegrees": 25.28885876
+  }
+}
+```
+
+<details>
+<summary>See the inputs for this request</summary>
+
+The SDK calls `EphemerisEclipses` with these inputs.
 
 ```json
 {
@@ -24,29 +87,12 @@ For the first scenario, the SDK calls `EphemerisEclipses` with the following par
 }
 ```
 
-## Run it with an SDK
+</details>
 
-Run the commands from this repository. Replace `global-solar` with any scenario name from the table. The scripts print the relevant fields from the response.
+## 🧰 More SDKs
 
-### Python
-
-Use Python 3.10 or later. Activate a virtual environment before installing.
-
-```sh
-python -m pip install -r requirements.txt
-python run.py global-solar
-```
-
-### Node.js
-
-Use Node.js 22 or later.
-
-```sh
-npm ci
-node run.cjs global-solar
-```
-
-### Java
+<details>
+<summary>Java</summary>
 
 Use JDK 21 and Git. Set `JAVA_HOME` to your JDK. On Windows, enter `.sdk-java`, run `.\mvnw.cmd -DskipTests package`, then return to the example directory for the `java` command.
 
@@ -57,7 +103,10 @@ git -C .sdk-java checkout --detach ecc37ecdf4f4ecfe9f05a39e83f929fea062ca5d
 java --class-path .sdk-java/target/vedastro-1.0.0.jar Run.java global-solar
 ```
 
-### Go
+</details>
+
+<details>
+<summary>Go</summary>
 
 Use Go 1.26 or later.
 
@@ -66,7 +115,10 @@ go mod download
 go run . global-solar
 ```
 
-### Dart
+</details>
+
+<details>
+<summary>Dart</summary>
 
 Use Dart 3 and Git.
 
@@ -75,7 +127,10 @@ dart pub get
 dart run run.dart global-solar
 ```
 
-### PHP
+</details>
+
+<details>
+<summary>PHP</summary>
 
 Use PHP 8.1 or later with the OpenSSL extension enabled and Git.
 
@@ -85,4 +140,8 @@ git -C .sdk-php checkout --detach 03a0ae047fdf0038aae6c9b1385970cabccc7ee1
 php run.php global-solar
 ```
 
-When running many scenarios on the free tier, pause if the API reports HTTP 429.
+</details>
+
+If you hit the free-tier limit while trying several examples, wait a minute and run the next one.
+
+[Browse all Ephemeris repos from the Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS) · [MIT license](./LICENSE)

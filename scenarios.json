@@ -8,7 +8,8 @@
         "kind",
         "type",
         "event",
-        "maximumLocation"
+        "maximumLocation",
+        "contacts"
       ],
       "parameters": {
         "time": "2024-04-01T00:00:00Z",
@@ -49,6 +50,40 @@
         "time": "2024-08-01T00:00:00Z",
         "kind": "Lunar",
         "operation": "Next",
+        "eclipseType": "Any",
+        "maxDays": 730
+      }
+    },
+    "annular-eclipse-search": {
+      "question": "When was the next annular solar eclipse after June 2023?",
+      "read": "Read the event date and confirm the returned eclipse type.",
+      "show": [
+        "kind",
+        "type",
+        "event",
+        "maximumLocation"
+      ],
+      "parameters": {
+        "time": "2023-06-01T00:00:00Z",
+        "kind": "Solar",
+        "operation": "Next",
+        "eclipseType": "Annular",
+        "maxDays": 730
+      }
+    },
+    "previous-solar-eclipse": {
+      "question": "Which solar eclipse comes before the start of June 2024?",
+      "read": "Use the last matching event before the input date.",
+      "show": [
+        "kind",
+        "type",
+        "event",
+        "maximumLocation"
+      ],
+      "parameters": {
+        "time": "2024-06-01T00:00:00Z",
+        "kind": "Solar",
+        "operation": "Previous",
         "eclipseType": "Any",
         "maxDays": 730
       }
