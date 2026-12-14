@@ -6,6 +6,16 @@ Find solar and lunar eclipses and read their contact times. Compare global resul
 
 **[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Solar-Lunar-Eclipse-Times-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
+## Which part of an eclipse will my site see?
+
+During a solar eclipse the Moon’s shadow crosses Earth. During a lunar eclipse the Moon passes through Earth’s shadow. A worldwide event listing can tell an almanac editor when an eclipse occurs, while a local program needs the timing and visibility for its audience. [Swiss Ephemeris local solar eclipse contacts and circumstances](https://www.astro.com/swisseph/swephprg.htm#swe_sol_eclipse_when_loc).
+
+### Writing a local eclipse timetable
+
+Search globally to identify the event. Repeat the search with the observing site and use its available contacts to label the phases. For a solar eclipse, a place outside the path of totality may see only a partial eclipse. Keep the global maximum separate from the time of greatest eclipse at the site.
+
+For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
+
 ## 🚀 Run an example
 
 Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
